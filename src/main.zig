@@ -6,11 +6,7 @@ const ask = @import("ask");
 pub fn main(init: std.process.Init) !void {
     const arena: std.mem.Allocator = init.arena.allocator();
 
-    var app_state = ask.AppState{
-        .prompt = ""
-    };
-
-    try ask.parseArgs(arena, &init, &app_state);
+    const options = try ask.parseArgs(arena, &init);
 
     const io = init.io;
 
@@ -18,7 +14,11 @@ pub fn main(init: std.process.Init) !void {
     var stdout_file_writer: Io.File.Writer = .init(.stdout(), io, &stdout_buffer);
     const stdout_writer = &stdout_file_writer.interface;
 
-    try stdout_writer.print("Prompt: {s}", .{app_state.prompt});
+    if (options.model) |model| {
+        try stdout_writer.print("Model: {s}\n", .{model});
+    }
+
+    try stdout_writer.print("Prompt: {s}\n", .{options.prompt});
 
     try stdout_writer.flush();
 }

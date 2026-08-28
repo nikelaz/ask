@@ -1,14 +1,13 @@
 const std = @import("std");
-const Io = std.Io;
 
 const Options = struct {
     model: ?[]const u8 = null,
     prompt: []u8,
 };
 
-pub fn parseArgs(
+pub fn parse(
     allocator: std.mem.Allocator,
-    init: *const std.process.Init,
+    init: std.process.Init,
 ) !Options {
     const args = try init.minimal.args.toSlice(allocator);
 
